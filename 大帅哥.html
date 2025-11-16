@@ -1,0 +1,87 @@
+import tkinter as tk
+import random
+import threading
+import time
+
+def show_warm_tip():
+    # 创建窗口
+    window = tk.Tk()
+
+    # 获取屏幕宽高
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+
+    # 随机窗口位置
+    window_width = 350
+    window_height = 100
+    x = random.randrange(0, screen_width - window_width)
+    y = random.randrange(0, screen_height - window_height)
+
+    # 设置窗口
+    window.title('重要通知')
+    window.geometry(f"{window_width}x{window_height}+{x}+{y}")
+
+    # 杨屹铭大帅哥的各种变体
+    tips = [
+        '✨杨屹铭大帅哥✨',
+        '❤️杨屹铭大帅哥❤️',
+        '🌟杨屹铭大帅哥🌟',
+        '🔥杨屹铭大帅哥🔥',
+        '💫杨屹铭大帅哥💫',
+        '🎉杨屹铭大帅哥🎉',
+        '⭐杨屹铭大帅哥⭐',
+        '💖杨屹铭大帅哥💖',
+        '🎊杨屹铭大帅哥🎊',
+        '💎杨屹铭大帅哥💎'
+    ]
+    tip = random.choice(tips)
+
+    # 鲜艳的背景颜色
+    bg_colors = [
+        'lightpink', 'skyblue', 'lightgreen', 'gold',
+        'lightyellow', 'plum', 'coral', 'bisque',
+        'aquamarine', 'mistyrose', 'honeydew',
+        'lavenderblush', 'lightcyan', 'peachpuff', 'thistle'
+    ]
+    bg = random.choice(bg_colors)
+
+    # 创建标签
+    tk.Label(
+        window,
+        text=tip,
+        bg=bg,
+        fg='red',
+        font=('微软雅黑', 20, 'bold'),
+        width=25,
+        height=3,
+        relief='raised',  # 边框效果
+        bd=3  # 边框宽度
+    ).pack()
+
+    # 窗口置顶
+    window.attributes('-topmost', True)
+
+    # 自动关闭
+    window.after(10000, window.destroy)  # 10秒后关闭
+
+    window.mainloop()
+
+# 分批创建更多窗口
+def create_batch(batch_num, count=30):
+    threads = []
+    for i in range(count):
+        t = threading.Thread(target=show_warm_tip)
+        threads.append(t)
+        time.sleep(0.002)
+        t.start()
+    print(f"第 {batch_num} 批次完成，创建了 {count} 个窗口")
+
+    for t in threads:
+        t.join()
+
+# 创建多批窗口
+for batch in range(3):  # 创建3批，每批30个窗口
+    create_batch(batch+1, 30)
+    time.sleep(2)  # 批次间隔
+
+print("杨屹铭大帅哥已占领整个屏幕！")
